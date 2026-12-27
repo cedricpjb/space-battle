@@ -1,23 +1,42 @@
-# Space Battle 🚀
+# Space Battle
 
-A fast-paced, 2D local multiplayer arcade shooter built entirely in Python using the Pygame library. 
+A two-player arcade shooter for one keyboard, written in Python with Pygame. Each ship has 5 health and up to 3 shots on screen. First to run out of health loses.
 
-## 🎮 Gameplay
-Two players go head-to-head in a deep-space dogfight. Dodge attacks, manage your health, and avoid the central energy saber!
-* **Yellow Ship:** Use `W, A, S, D` to move and `Left CTRL` to fire.
-* **Red Ship:** Use `Arrow Keys` to move and `Right CTRL` to fire.
-* **Environment:** Touching the green saber in the center of the screen will warp your ship to a random position. 
+![Two ships firing at each other across a green energy saber](docs/screenshot.png)
 
-## 🛠️ Technical Implementation
-This project was developed to strengthen core software engineering fundamentals. Key technical highlights include:
-* **Game Loop & Framerate Handling:** Consistent 60 FPS update cycles.
-* **Event-Driven Programming:** Real-time keypress detection and multiple simultaneous input handling.
-* **Collision Detection:** Precise hitbox overlapping logic for projectiles, players, and environmental hazards.
-* **Asset Management:** Dynamic loading and rotational matrix transformations of 2D sprites.
+## Controls
 
-## 💻 Installation and Setup
-To run this project locally on your machine:
+| Player | Move | Fire |
+| --- | --- | --- |
+| Yellow (left) | `W` `A` `S` `D` | Left `Ctrl` |
+| Red (right) | Arrow keys | Right `Ctrl` |
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/cedricpjb/space-battle.git](https://github.com/cedricpjb/space-battle.git)
+The green saber splits the screen, so each ship stays on its own side while shots pass through. After a win, press any key to play again.
+
+## Run it
+
+You need Python 3 and Pygame.
+
+```bash
+git clone https://github.com/cedricpjb/space-battle.git
+cd space-battle
+pip install pygame
+python main.py
+```
+
+Your keyboard needs a right `Ctrl` key for the red player to fire.
+
+## How it works
+
+Everything is in [`main.py`](main.py), about 200 lines.
+
+- **Game loop:** capped at 60 frames per second. Each frame reads input, moves the ships and shots, checks for hits, and redraws.
+- **Input:** movement reads which keys are held, so both players can move at once. Firing uses key-press events, so holding the key does not spray shots.
+- **Collisions:** ships and shots are rectangles, and a hit is an overlap between them.
+- **Sprites:** images are loaded, scaled and rotated once at startup.
+
+I built it to practice game loops, input handling and collision detection.
+
+## License
+
+[MIT](LICENSE)
